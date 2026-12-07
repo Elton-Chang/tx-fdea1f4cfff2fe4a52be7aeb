@@ -62,23 +62,29 @@ select{background:#1b1b1b;border:1px solid #444;border-radius:14px;padding:16px 
 #carArea{flex:0 0 auto}
 .widgets{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px}
 .w{background:#1b1b1b;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.wh{font-size:13px;color:#888;text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
-.clock{font-size:46px;font-weight:600;line-height:1.05;letter-spacing:.02em}
-.clock small{font-size:20px;color:#aaa;margin-left:6px;font-weight:500}
-.date{font-size:17px;color:#bbb;margin-top:2px}
-.wx{margin-top:auto;display:flex;align-items:baseline;gap:10px}
+.wh{font-size:15.5px;color:#888;text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.clock{font-size:66px;font-weight:600;line-height:1.05;letter-spacing:.02em}
+.clock small{font-size:24px;color:#aaa;margin-left:6px;font-weight:500}
+.date{font-size:20px;color:#bbb;margin-top:2px}
+.wx{margin-top:12px;display:flex;align-items:center;gap:12px}
+.fc{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fcd{background:rgba(255,255,255,.04);border-radius:12px;padding:8px 6px;text-align:center;font-size:16px}
+.fcd svg{width:38px;height:38px;display:block;margin:2px auto}
+.fcd b{display:block;font-weight:600;font-size:16px}
+.fcd span{color:#aaa;font-size:15px}
+#main.day .fcd{background:rgba(0,0,0,.04)}#main.day .fcd span{color:#5a606b}
 .wx .t{font-size:32px;font-weight:600}
-.wx .d{font-size:15px;color:#aaa}
+.wx .d{font-size:18px;color:#aaa}
 .tm{font-size:44px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1.1}
 .tm.done{color:#e31937;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.35}}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-.chip{border:0;border-radius:999px;background:#262626;color:#ddd;padding:7px 12px;font-size:14px;cursor:pointer}
+.chip{border:0;border-radius:999px;background:#262626;color:#ddd;padding:8px 14px;font-size:17px;cursor:pointer}
 .chip.on{background:#3e6ae1;color:#fff}
 .tbtns{display:flex;gap:8px;margin-top:auto}
 .tbtns .btn{flex:1;padding:10px 12px!important;font-size:15px!important}
 .minseg{display:flex;background:#262626;border-radius:999px;padding:3px}
-.minseg button{border:0;background:none;color:#aaa;font-size:13px;padding:5px 10px;border-radius:999px;cursor:pointer}
+.minseg button{border:0;background:none;color:#aaa;font-size:15.5px;padding:5px 10px;border-radius:999px;cursor:pointer}
 .minseg button.on{background:#444;color:#fff}
 #note{flex:1;min-height:0;width:100%;resize:none;background:#141414;border:1px solid #2a2a2a;border-radius:12px;color:#eee;font-size:17px;padding:10px 12px;line-height:1.4}
 .foot{margin-top:0!important}
@@ -90,7 +96,7 @@ select{background:#1b1b1b;border:1px solid #444;border-radius:14px;padding:16px 
 #stars3{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .tm .ms{font-size:.55em;color:#aaa;margin-left:2px}
 .dials{display:flex;gap:14px;justify-content:space-between;margin:8px 0 6px;flex:1 1 0;min-height:0;align-items:stretch}
-.dial{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#888;text-transform:uppercase;letter-spacing:.1em}
+.dial{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:14.5px;color:#888;text-transform:uppercase;letter-spacing:.1em}
 .dial svg{flex:0 1 auto;min-height:0;height:100%;max-height:150px;max-width:100%;width:auto;aspect-ratio:1;display:block;margin:0 auto 2px}
 .top{flex-wrap:nowrap}
 .top>.row{flex-wrap:nowrap;flex:none}
@@ -139,7 +145,7 @@ select{background:#1b1b1b;border:1px solid #444;border-radius:14px;padding:16px 
 @keyframes wglow{50%{opacity:.6}}
 /* theme switch */
 .thsw{display:flex;background:rgba(30,30,36,.55);border:1px solid rgba(255,255,255,.07);border-radius:999px;padding:3px}
-.thsw button{border:0;background:none;color:#aaa;font-size:14px;padding:8px 12px;border-radius:999px;cursor:pointer}
+.thsw button{border:0;background:none;color:#aaa;font-size:17px;padding:8px 12px;border-radius:999px;cursor:pointer}
 .thsw button.on{background:#333;color:#fff}
 #main{transition:background .6s ease,color .6s ease}
 /* day theme */
@@ -157,19 +163,21 @@ select{background:#1b1b1b;border:1px solid #444;border-radius:14px;padding:16px 
 #main.day .brand img{filter:invert(1) brightness(.35)}
 #main .rocket{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;image-rendering:pixelated;background:#2a1747}
 #main.day .rocket{display:block}
+#main.day .owlcol{box-shadow:0 10px 40px rgba(20,25,40,.35)}
+#main.day .owlcol::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:18px;background:linear-gradient(to right,rgba(232,236,242,.55),rgba(232,236,242,0) 14%),linear-gradient(to top,rgba(232,236,242,.25),rgba(232,236,242,0) 10%)}
 #main.day .owlcol>img:first-child,#main.day #stars3,#main.day .eyeglow{visibility:hidden}
 #main.day .miniorb{background:#0b0d14;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.08)}
 
-#main .brand{font-size:55px;letter-spacing:.02em;gap:20px;line-height:1}#main .brand img{width:104px;height:104px}
-.miniorb{width:116px;height:116px;display:inline-block;margin-left:6px}.miniorb svg{width:100%;height:100%;display:block}
-#main .pill,#main .seg button{font-size:15px}
+#main .brand{font-size:42px;letter-spacing:.02em;gap:16px;line-height:1}#main .brand img{width:80px;height:80px}
+.miniorb{width:88px;height:88px;display:inline-block;margin-left:6px}.miniorb svg{width:100%;height:100%;display:block}
+#main .pill,#main .seg button{font-size:18px}
 #main .card{padding:16px;margin-top:14px}
-#main .big{font-size:22px}#main .small{font-size:14px}
+#main .big{font-size:26px}#main .small{font-size:17px}
 #main .btn{font-size:16px;padding:12px 20px}
 #main .grid{gap:12px;margin-top:10px}
 #main .tile{padding:16px;min-height:104px}
 #main .tname{font-size:22px}
-#main .badge{font-size:12px}
+#main .badge{font-size:14.5px}
 #main .bars{height:22px}#main .bars i{width:7px}
 .owlcol{border-radius:18px;overflow:hidden;background:#111;height:100%;min-height:0}
 .owlcol img{width:100%;height:100%;object-fit:cover;object-position:43% 45%;display:block}
@@ -258,6 +266,7 @@ select{background:#1b1b1b;border:1px solid #444;border-radius:14px;padding:16px 
       <div class="clock" id="clk">--:--</div>
       <div class="date" id="dte"></div>
       <div class="wx"><svg class="wxi" id="wxI" viewBox="0 0 48 48" aria-hidden="true"></svg><span class="t" id="wxT">--°</span><span class="d" id="wxD">Weather loading</span></div>
+      <div class="fc" id="fc"></div>
     </div>
     <div class="w" id="tmBox">
       <div class="wh"><span id="tLabel">Parked timer</span>
@@ -400,10 +409,11 @@ function tick(){var d=new Date();var h=d.getHours(),m=d.getMinutes();var ap=h>=1
   $('dte').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});}
 var WX={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Snow',73:'Snow',75:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
 function weather(){
-  fetch('https://api.open-meteo.com/v1/forecast?latitude=34.06&longitude=-117.65&current=temperature_2m,weather_code,is_day&daily=temperature_2m_max,temperature_2m_min,sunrise,sunset&temperature_unit=fahrenheit&timezone=America%2FLos_Angeles&forecast_days=1')
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=34.06&longitude=-117.65&current=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&temperature_unit=fahrenheit&timezone=America%2FLos_Angeles&forecast_days=4')
   .then(function(r){return r.json()}).then(function(j){
     $('wxT').textContent=Math.round(j.current.temperature_2m)+'°';
     wxIcon(j.current.weather_code,j.current.is_day);
+    try{var f='';for(var i=1;i<=3;i++){var dd=new Date(j.daily.time[i]+'T12:00');f+='<div class="fcd"><b>'+dd.toLocaleDateString('en-US',{weekday:'short'})+'</b><svg viewBox="0 0 48 48">'+wxSvg(j.daily.weather_code[i],1)+'</svg><span>'+Math.round(j.daily.temperature_2m_max[i])+'° / '+Math.round(j.daily.temperature_2m_min[i])+'°</span></div>'}$('fc').innerHTML=f}catch(e){}
     try{SUN.rise=new Date(j.daily.sunrise[0]).getTime();SUN.set=new Date(j.daily.sunset[0]).getTime();applyTheme()}catch(e){}
     $('wxD').textContent=(WX[j.current.weather_code]||'—')+' · H '+Math.round(j.daily.temperature_2m_max[0])+'° L '+Math.round(j.daily.temperature_2m_min[0])+'°';
     var d=new Date();var h=d.getHours()%12||12,m=d.getMinutes();$('wxUpd').textContent='updated '+h+':'+(m<10?'0':'')+m;
@@ -420,14 +430,15 @@ function fit(){var m=$('main'),vw=window.innerWidth,vh=window.innerHeight;m.clas
   m.classList.add('fit');m.style.width=(vw/s)+'px';m.style.height=(vh/s)+'px';m.style.transform='scale('+s+')';document.body.style.overflow='hidden';setTimeout(function(){sresize();placeEyes()},50)}
 window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,200)});
 /* weather icons */
-function wxIcon(c,day){var cloud='<path class="drift" d="M14 34h21a7 7 0 0 0 0-14 10 10 0 0 0-19-2 7 7 0 0 0-2 16z" fill="#cfd6e4"/>',sun='<g class="spin"><circle cx="24" cy="24" r="8" fill="#ffc83d"/>'+[0,45,90,135,180,225,270,315].map(function(a){return '<line x1="24" y1="6" x2="24" y2="11" stroke="#ffc83d" stroke-width="3" stroke-linecap="round" transform="rotate('+a+' 24 24)"/>'}).join('')+'</g>',
+function wxIcon(c,day){$('wxI').innerHTML=wxSvg(c,day)}
+function wxSvg(c,day){var cloud='<path class="drift" d="M14 34h21a7 7 0 0 0 0-14 10 10 0 0 0-19-2 7 7 0 0 0-2 16z" fill="#cfd6e4"/>',sun='<g class="spin"><circle cx="24" cy="24" r="8" fill="#ffc83d"/>'+[0,45,90,135,180,225,270,315].map(function(a){return '<line x1="24" y1="6" x2="24" y2="11" stroke="#ffc83d" stroke-width="3" stroke-linecap="round" transform="rotate('+a+' 24 24)"/>'}).join('')+'</g>',
   moon='<path class="glow" d="M30 8a16 16 0 1 0 10 26A13 13 0 0 1 30 8z" fill="#e6ecff"/>',h='';
   if(c<=1)h=day?sun:moon;else if(c===2)h=(day?'<g transform="translate(-6 -6) scale(.8)">'+sun+'</g>':'<g transform="translate(-6 -6) scale(.8)">'+moon+'</g>')+cloud;
   else if(c===3)h=cloud;else if(c===45||c===48)h='<g class="drift" stroke="#cfd6e4" stroke-width="3" stroke-linecap="round"><line x1="8" y1="18" x2="40" y2="18"/><line x1="12" y1="26" x2="36" y2="26"/><line x1="8" y1="34" x2="40" y2="34"/></g>';
   else if(c>=95)h=cloud+'<path d="M24 34l-5 8h5l-3 6 9-10h-5l3-4z" fill="#ffd24d" class="glow"/>';
   else if((c>=71&&c<=77)||c===85||c===86)h=cloud+[14,24,34].map(function(x,i){return '<circle class="drop" style="animation-delay:'+(i*.3)+'s" cx="'+x+'" cy="40" r="2" fill="#fff"/>'}).join('');
   else h=cloud+[16,24,32].map(function(x,i){return '<line class="drop" style="animation-delay:'+(i*.3)+'s" x1="'+x+'" y1="37" x2="'+(x-2)+'" y2="43" stroke="#7fb3ff" stroke-width="2.5" stroke-linecap="round"/>'}).join('');
-  $('wxI').innerHTML=h}
+  return h}
 /* day / night */
 var SUN={rise:0,set:0};
 function isDayNow(){var n=new Date();if(SUN.rise&&SUN.set&&new Date(SUN.rise).toDateString()===n.toDateString())return n>=SUN.rise&&n<SUN.set;var m=n.getHours()*60+n.getMinutes();return m>=6*60+45&&m<17*60}
