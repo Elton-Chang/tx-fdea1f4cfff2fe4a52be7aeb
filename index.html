@@ -56,7 +56,35 @@ select{background:#1b1b1b;border:1px solid #444;border-radius:14px;padding:16px 
 .line{height:1px;background:linear-gradient(90deg,#e31937,transparent);margin:0 0 22px}
 .orbwrap{position:relative;justify-self:start;width:min(42vw,520px);aspect-ratio:1}
 .orbwrap svg{width:100%;height:100%;display:block}
-#main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:22px;max-width:none;padding:18px 20px 24px;font-size:16px}
+#main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;max-width:none;height:100vh;overflow:hidden;padding:14px 18px;font-size:16px}
+.leftcol{display:flex;flex-direction:column;min-height:0;gap:10px}
+.leftcol .card{margin-top:0}
+#carArea{flex:0 0 auto}
+.widgets{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px}
+.w{background:#1b1b1b;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.wh{font-size:13px;color:#888;text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.clock{font-size:46px;font-weight:600;line-height:1.05;letter-spacing:.02em}
+.clock small{font-size:20px;color:#aaa;margin-left:6px;font-weight:500}
+.date{font-size:17px;color:#bbb;margin-top:2px}
+.wx{margin-top:auto;display:flex;align-items:baseline;gap:10px}
+.wx .t{font-size:32px;font-weight:600}
+.wx .d{font-size:15px;color:#aaa}
+.tm{font-size:44px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1.1}
+.tm.done{color:#e31937;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{border:0;border-radius:999px;background:#262626;color:#ddd;padding:7px 12px;font-size:14px;cursor:pointer}
+.chip.on{background:#3e6ae1;color:#fff}
+.tbtns{display:flex;gap:8px;margin-top:auto}
+.tbtns .btn{flex:1;padding:10px 12px!important;font-size:15px!important}
+.minseg{display:flex;background:#262626;border-radius:999px;padding:3px}
+.minseg button{border:0;background:none;color:#aaa;font-size:13px;padding:5px 10px;border-radius:999px;cursor:pointer}
+.minseg button.on{background:#444;color:#fff}
+#note{flex:1;min-height:0;width:100%;resize:none;background:#141414;border:1px solid #2a2a2a;border-radius:12px;color:#eee;font-size:17px;padding:10px 12px;line-height:1.4}
+.foot{margin-top:0!important}
+#main.lap .widgets{display:none}
+#main.lap #carArea{flex:1 1 auto}
+#note{font-family:inherit}
 #main .brand{font-size:22px}#main .brand img{width:52px;height:52px}
 #main .pill,#main .seg button{font-size:15px}
 #main .card{padding:16px;margin-top:14px}
@@ -67,7 +95,7 @@ select{background:#1b1b1b;border:1px solid #444;border-radius:14px;padding:16px 
 #main .tname{font-size:22px}
 #main .badge{font-size:12px}
 #main .bars{height:22px}#main .bars i{width:7px}
-.owlcol{border-radius:18px;overflow:hidden;background:#111;min-height:100%}
+.owlcol{border-radius:18px;overflow:hidden;background:#111;height:100%;min-height:0}
 .owlcol img{width:100%;height:100%;object-fit:cover;object-position:43% 45%;display:block}
 @media (max-width:900px){#lock{grid-template-columns:1fr}.lockbox,.orbwrap{justify-self:center}#main{grid-template-columns:1fr}.owlcol{display:none}}
 
@@ -140,6 +168,28 @@ select{background:#1b1b1b;border:1px solid #444;border-radius:14px;padding:16px 
     <div class="grid" id="tiles"></div>
   </div>
 
+  <div class="widgets">
+    <div class="w">
+      <div class="wh"><span>Ontario</span><span id="wxUpd"></span></div>
+      <div class="clock" id="clk">--:--</div>
+      <div class="date" id="dte"></div>
+      <div class="wx"><span class="t" id="wxT">--°</span><span class="d" id="wxD">Weather loading</span></div>
+    </div>
+    <div class="w">
+      <div class="wh"><span id="tLabel">Parked timer</span>
+        <div class="minseg"><button id="tmUp" type="button">Timer</button><button id="tmDown" type="button">Countdown</button></div></div>
+      <div class="tm" id="tmShow">0:00:00</div>
+      <div class="chips" id="tmChips">
+        <button class="chip" data-m="15" type="button">15 min</button><button class="chip" data-m="30" type="button">30 min</button><button class="chip" data-m="60" type="button">1 hr</button><button class="chip" data-m="120" type="button">2 hr</button><button class="chip" data-m="5" data-add="1" type="button">+5 min</button>
+      </div>
+      <div class="tbtns"><button class="btn red" id="tmGo" type="button">Start</button><button class="btn" id="tmReset" type="button">Reset</button></div>
+    </div>
+    <div class="w">
+      <div class="wh"><span>Notepad</span><span id="noteSaved">Saved on this device</span></div>
+      <textarea id="note" placeholder="Quick notes"></textarea>
+    </div>
+  </div>
+
   <div class="foot">
     <div class="row">
       <button class="btn" id="forget" type="button">Sign out and forget</button>
@@ -204,7 +254,7 @@ function session(){var s=parseInt(S.get(sessKey())||'1',10);return s>0?s:1}
 
 function mode(){return S.get('th_mode')||'car'}
 function setMode(m){S.set('th_mode',m);$('mLaptop').className=m==='laptop'?'on':'';$('mCar').className=m==='car'?'on':'';
-  $('laptopCard').classList.toggle('hidden',m!=='laptop');}
+  $('laptopCard').classList.toggle('hidden',m!=='laptop');$('main').classList.toggle('lap',m==='laptop');}
 
 function build(){
   var base=USER+'|'+PW;
@@ -249,6 +299,48 @@ $('copy').onclick=function(){var u=$('pushLink').href;
   function fb(){var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);toast('Link copied')}
   if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast('Link copied')},fb)}else fb()};
 
+
+/* clock + weather */
+function tick(){var d=new Date();var h=d.getHours(),m=d.getMinutes();var ap=h>=12?'PM':'AM';h=h%12||12;
+  $('clk').innerHTML=h+':'+(m<10?'0':'')+m+'<small>'+ap+'</small>';
+  $('dte').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});}
+var WX={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Fog',48:'Fog',51:'Drizzle',53:'Drizzle',55:'Drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',71:'Snow',73:'Snow',75:'Snow',80:'Showers',81:'Showers',82:'Heavy showers',95:'Thunderstorm',96:'Thunderstorm',99:'Thunderstorm'};
+function weather(){
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=34.06&longitude=-117.65&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&temperature_unit=fahrenheit&timezone=America%2FLos_Angeles&forecast_days=1')
+  .then(function(r){return r.json()}).then(function(j){
+    $('wxT').textContent=Math.round(j.current.temperature_2m)+'°';
+    $('wxD').textContent=(WX[j.current.weather_code]||'—')+' · H '+Math.round(j.daily.temperature_2m_max[0])+'° L '+Math.round(j.daily.temperature_2m_min[0])+'°';
+    var d=new Date();var h=d.getHours()%12||12,m=d.getMinutes();$('wxUpd').textContent='updated '+h+':'+(m<10?'0':'')+m;
+  }).catch(function(){$('wxD').textContent='Weather unavailable'});
+}
+/* timer: mode up/down, state saved */
+var T={mode:S.get('tm_mode')||'up',start:+(S.get('tm_start')||0),acc:+(S.get('tm_acc')||0),len:+(S.get('tm_len')||0),beeped:0};
+function tsave(){S.set('tm_mode',T.mode);S.set('tm_start',String(T.start));S.set('tm_acc',String(T.acc));S.set('tm_len',String(T.len))}
+function elapsed(){return T.acc+(T.start?Date.now()-T.start:0)}
+function fmt(ms){var s=Math.max(0,Math.round(ms/1000));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+':'+(m<10?'0':'')+m+':'+(x<10?'0':'')+x}
+function beep(){try{var a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(function(o){var g=a.createGain(),v=a.createOscillator();v.frequency.value=880;v.connect(g);g.connect(a.destination);g.gain.value=.25;v.start(a.currentTime+o);v.stop(a.currentTime+o+.2)})}catch(e){}}
+function tdraw(){
+  $('tmUp').className=T.mode==='up'?'on':'';$('tmDown').className=T.mode==='down'?'on':'';
+  $('tmChips').style.visibility=T.mode==='down'?'visible':'hidden';
+  $('tLabel').textContent=T.mode==='down'?'Move the car in':'Parked timer';
+  var show,done=false;
+  if(T.mode==='up'){show=fmt(elapsed())}else{var left=T.len-elapsed();done=T.len>0&&left<=0;show=fmt(left)}
+  $('tmShow').textContent=show;$('tmShow').className='tm'+(done?' done':'');
+  if(done&&T.start&&!T.beeped){T.beeped=1;beep()}
+  $('tmGo').textContent=T.start?'Pause':(elapsed()>0?'Resume':'Start');
+}
+$('tmUp').onclick=function(){T.mode='up';T.start=0;T.acc=0;T.len=0;T.beeped=0;tsave();tdraw()};
+$('tmDown').onclick=function(){T.mode='down';T.start=0;T.acc=0;T.len=T.len||0;T.beeped=0;tsave();tdraw()};
+Array.prototype.forEach.call(document.querySelectorAll('#tmChips .chip'),function(c){c.onclick=function(){
+  var m=+c.getAttribute('data-m')*6e4; if(c.getAttribute('data-add')){T.len+=m}else{T.len=m;T.acc=0;T.start=0}
+  T.beeped=0;tsave();tdraw()}});
+$('tmGo').onclick=function(){if(T.mode==='down'&&!T.len){toast('Pick a time first');return}
+  if(T.start){T.acc=elapsed();T.start=0}else{T.start=Date.now()}T.beeped=0;tsave();tdraw()};
+$('tmReset').onclick=function(){T.start=0;T.acc=0;T.beeped=0;if(T.mode==='down')T.len=0;tsave();tdraw()};
+/* notepad */
+$('note').value=S.get('th_note')||'';
+var nt;$('note').addEventListener('input',function(){clearTimeout(nt);$('noteSaved').textContent='Saving';nt=setTimeout(function(){S.set('th_note',$('note').value);$('noteSaved').textContent='Saved on this device'},400)});
+tick();tdraw();weather();setInterval(function(){tick();tdraw()},1000);setInterval(weather,15*60*1000);
 var saved=S.get('th_pw'),su=S.get('th_user'),exp=parseInt(S.get('th_exp')||'0',10);
 if(saved&&su&&exp>Date.now()){PW=saved;USER=su;show()}else{S.del('th_user');S.del('th_pw');S.del('th_exp')}
 })();
