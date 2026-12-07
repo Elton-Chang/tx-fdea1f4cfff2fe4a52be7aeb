@@ -360,7 +360,7 @@ function build(){
   $('when').textContent='Signed in as '+USER;
   Promise.all([sha('name|'+base),sha('pass|'+base)]).then(function(r){
     var name='tx'+r[0].slice(0,30),pass=r[1].slice(0,40);
-    $('pushLink').href='https://vdo.ninja/?push='+name+'&screenshare&screensharequality=0&screensharecontenthint=detail&screensharecursor&maxbitrate=10000&maxframerate=30&maxviewers=1#p='+pass;
+    $('pushLink').href='https://vdo.ninja/?push='+name+'&screenshare&screensharequality=0&screensharecontenthint=motion&screensharecursor&maxbitrate=10000&maxframerate=45&maxviewers=1#p='+pass;
     var g=$('tiles');g.innerHTML='';
     TILES.forEach(function(t){
       var a=document.createElement('a');a.className='tile'+(t.start?' start':'')+(t.av1?' exp':'');
