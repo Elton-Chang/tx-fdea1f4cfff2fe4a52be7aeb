@@ -311,11 +311,11 @@ var PW=null,USER=null;
 
 var TILES=[
   {n:'Max',r:10000,d:'10 Mbps · ~4.5 GB/hr',b:5},
-  {n:'Best',r:6000,d:'6 Mbps · ~2.7 GB/hr',b:4,start:1},
-  {n:'Balanced',r:3000,d:'3 Mbps · ~1.4 GB/hr',b:3},
+  {n:'Best',r:6000,d:'6 Mbps · ~2.7 GB/hr',b:4},
+  {n:'Balanced',r:3000,d:'3 Mbps · ~1.4 GB/hr',b:3,start:1},
   {n:'Weak signal',r:1500,d:'1.5 Mbps · ~0.7 GB/hr',b:2},
   {n:'Very weak',r:800,d:'0.8 Mbps · ~0.4 GB/hr',b:1},
-  {n:'Best + AV1',r:6000,d:'Experiment · blank? go back to Best',b:4,av1:1}
+  {n:'Best + AV1',r:6000,d:'Experiment · blank? go back to Balanced',b:4,av1:1}
 ];
 
 function today(){var d=new Date();function p(x){return(x<10?'0':'')+x}return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
@@ -360,11 +360,11 @@ function build(){
   $('when').textContent='Signed in as '+USER;
   Promise.all([sha('name|'+base),sha('pass|'+base)]).then(function(r){
     var name='tx'+r[0].slice(0,30),pass=r[1].slice(0,40);
-    $('pushLink').href='https://vdo.ninja/?push='+name+'&screenshare&screensharequality=0&screensharecontenthint=detail&screensharecursor&maxbitrate=10000&maxviewers=1#p='+pass;
+    $('pushLink').href='https://vdo.ninja/?push='+name+'&screenshare&screensharequality=0&screensharecontenthint=detail&screensharecursor&maxbitrate=10000&maxframerate=30&maxviewers=1#p='+pass;
     var g=$('tiles');g.innerHTML='';
     TILES.forEach(function(t){
       var a=document.createElement('a');a.className='tile'+(t.start?' start':'')+(t.av1?' exp':'');
-      a.href='https://vdo.ninja/?view='+name+'&screensharebitrate='+t.r+'&sharperscreen'+(t.av1?'&codec=av1':'')+'#p='+pass;
+      a.href='https://vdo.ninja/?view='+name+'&screensharebitrate='+t.r+'&sharperscreen'+(t.av1?'&codec=av1':'&codec=h264')+'#p='+pass;
       a.rel='noreferrer';
       var bars='<span class="bars">';for(var i=1;i<=5;i++)bars+='<i class="'+(i<=t.b?'on':'')+'" style="height:'+(i*6)+'px"></i>';bars+='</span>';
       a.innerHTML=(t.start?'<span class="badge">Start here</span>':'')+bars+'<div class="tname"></div><div class="small"></div>';
