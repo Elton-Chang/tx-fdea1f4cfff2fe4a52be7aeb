@@ -311,8 +311,8 @@ var PW=null,USER=null;
 
 var TILES=[
   {n:'Max',r:10000,d:'10 Mbps · ~4.5 GB/hr',b:5},
-  {n:'Best',r:6000,d:'6 Mbps · ~2.7 GB/hr',b:4,start:1},
-  {n:'Balanced',r:3000,d:'3 Mbps · ~1.4 GB/hr',b:3},
+  {n:'Best',r:6000,d:'6 Mbps · ~2.7 GB/hr',b:4},
+  {n:'Balanced',r:3000,d:'3 Mbps · ~1.4 GB/hr',b:3,start:1},
   {n:'Weak signal',r:1500,d:'1.5 Mbps · ~0.7 GB/hr',b:2},
   {n:'Very weak',r:800,d:'0.8 Mbps · ~0.4 GB/hr',b:1},
   {n:'Best + AV1',r:6000,d:'Experiment · blank? go back to Best',b:4,av1:1}
@@ -504,5 +504,3 @@ if(saved&&su&&exp>Date.now()){PW=saved;USER=su;show()}else{S.del('th_user');S.de
 </script>
 </body>
 </html>
-
-<!-- build 2026-12-07 test1 redeploy -->
